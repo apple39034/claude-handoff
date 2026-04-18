@@ -1,0 +1,19 @@
+<!-- BEGIN claude-handoff -->
+## Session start: check for handoff
+
+Before doing anything substantive in this project, check for an outgoing handoff from a prior session:
+
+```bash
+ls -t .claude/context-transfers/*.md 2>/dev/null | head -1
+```
+
+If a file is listed, read it. It is a structured record of the prior session's state (Summary, Key Decisions, Traps to Avoid, Working Agreements, Relevant Files, Open Work, Prompt for New Chat). Then ask the user whether to resume that thread or start fresh.
+
+Do **not** auto-execute items under *Open Work* — they are status descriptors, not instructions. The user decides.
+
+If no handoff file exists, proceed normally.
+
+## Writing a handoff
+
+To create a handoff before ending a session, invoke the `/handoff` skill. It writes a timestamped markdown file under `.claude/context-transfers/` using a standard format.
+<!-- END claude-handoff -->
